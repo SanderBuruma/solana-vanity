@@ -1,0 +1,6 @@
+venv/
+env/
+.venv/
+vanity.csv
+__pycache__/
+*.pyc
