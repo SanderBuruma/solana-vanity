@@ -54,6 +54,8 @@ def worker(
     result_queue: Queue,
     stop_event: Event,
 ) -> None:
+    _Keypair = Keypair
+    _Pubkey_from_bytes = Pubkey.from_bytes
     count = 0
     batch = 0
     try:
@@ -63,10 +65,10 @@ def worker(
                 batch = 0
                 if stop_event.is_set():
                     break
-            kp = Keypair()
+            kp = _Keypair()
             count += 1
             kp_bytes = kp.to_bytes()
-            addr = str(Pubkey.from_bytes(kp_bytes[32:]))
+            addr = str(_Pubkey_from_bytes(kp_bytes[32:]))
             if match_mode == "starts_with":
                 hit = addr.lower().startswith(target) if case_insensitive else addr.startswith(target)
             elif match_mode == "ends_with":
